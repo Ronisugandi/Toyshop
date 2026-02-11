@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Keranjang Belanja</h2>
+
+{% if cart %}
+<table class="cart-table">
+  <thead>
+    <tr>
+      <th>Produk</th>
+      <th>Harga</th>
+      <th>Qty</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for item in cart %}
+    <tr>
+      <td data-label="Produk">{{ item.name }}</td>
+      <td data-label="Harga">
+        Rp. {{ "{:,.0f}".format(item.price).replace(",", ".") }}
+      </td>
+      <td data-label="Qty">{{ item.qty }}</td>
+      <td data-label="Subtotal">
+        Rp. {{ "{:,.0f}".format(item.price * item.qty).replace(",", ".") }}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3 class="total-harga">
+  Total: Rp. {{ "{:,.0f}".format(total).replace(",", ".") }}
+</h3>
+
+<a href="{{ url_for('checkout') }}" class="checkout-btn">
+  🛍️ Checkout Sekarang
+</a>
+
+{% else %}
+<p>Keranjang masih kosong</p>
+{% endif %}
+
+{% endblock %}

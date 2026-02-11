@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Produk mainan</h2>
+
+
+
+<div class="products">
+{% for p in products %}
+  <div class="product-card">
+    <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}">
+    <div class="info">
+      <h4>{{ p.name }}</h4>
+      <p>Rp. {{ "{:,.0f}".format(p.price).replace(",", ".") }} </p>
+
+      <a class="btn" href="/add-to-cart/{{ p.id }}">Tambah</a>
+      
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

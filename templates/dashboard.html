@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="admin-menu">
+
+  <a href="{{ url_for('admin_products') }}" class="admin-card">
+    🧾 Kelola Produk
+  </a>
+
+  <a href="{{ url_for('add_product') }}" class="admin-card">
+    ➕ Tambah Produk
+  </a>
+
+  <a href="{{ url_for('admin_orders') }}" class="admin-card">
+    📦 Lihat Semua Order
+  </a>
+
+  <a href="{{ url_for('admin_users') }}" class="admin-card">
+    👤 Kelola User
+  </a>
+
+</div>
+{% endblock %}

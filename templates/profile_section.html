@@ -1,0 +1,18 @@
+<div class="profile-wrapper">
+  <div class="profile-card">
+
+    <div class="profile-avatar">
+      <img src="{{ url_for('static', filename='uploads/' ~ profile.foto) }}"
+           alt="Foto Profil">
+    </div>
+
+    <div class="profile-info">
+      <h3>{{ profile.nama }}</h3>
+      <p>{{ profile.no_hp }}</p>
+      <p>{{ profile.email }}</p>
+
+      <a href="#" id="editBtn">Edit Profile</a>
+    </div>
+
+  </div>
+</div>

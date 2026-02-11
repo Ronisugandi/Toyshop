@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Edit' if product else 'Tambah' }} Produk</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <input name="name" placeholder="Nama"
+         value="{{ product.name if product }}"><br>
+  <input name="price" placeholder="Harga"
+         value="{{ product.price if product }}"><br>
+  <input type="file" name="image"><br>
+  <button type="submit">Simpan</button>
+</form>
+{% endblock %}

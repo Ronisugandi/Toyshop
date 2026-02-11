@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Data Order</h2>
+
+<table border="1" cellpadding="5">
+<tr>
+  <th>ID</th>
+  <th>User</th>
+  <th>Total</th>
+</tr>
+
+{% for o in orders %}
+<tr>
+  <td>{{ o.id }}</td>
+  <td>{{ o.user.nama }}</td>
+  <td>Rp{{ o.total }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

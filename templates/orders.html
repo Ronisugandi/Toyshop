@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Pesanan Saya</h2>
+
+{% for o in orders %}
+<div class="card">
+  <p><b>ID Pesanan:</b> {{ o.id }}</p>
+  <p><b>Total:</b> Rp{{ o.total }}</p>
+</div>
+{% else %}
+<p>Belum ada pesanan</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tambah Produk Mainan</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Nama Produk" required>
+    <input type="number" name="price" placeholder="Harga" required>
+    <input type="file" name="image" required>
+    <button>Tambah</button>
+</form>
+{% endblock %}

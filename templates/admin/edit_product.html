@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Produk</h2>
+
+<div class="card">
+<form method="POST" enctype="multipart/form-data">
+  <label>Nama Produk</label>
+  <input type="text" name="name" value="{{ product.name }}" required>
+
+  <label>Harga</label>
+  <input type="number" name="price" value="{{ product.price }}" required>
+
+  <label>Gambar (opsional)</label>
+  <input type="file" name="image">
+
+  <button class="btn">Simpan</button>
+  <a class="btn secondary" href="/admin/products">Batal</a>
+</form>
+</div>
+{% endblock %}

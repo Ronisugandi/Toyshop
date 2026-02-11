@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Kelola User</h2>
+
+<table border="1" cellpadding="5">
+<tr>
+  <th>Nama</th>
+  <th>Email</th>
+  <th>Admin</th>
+</tr>
+
+{% for u in users %}
+<tr>
+  <td>{{ u.nama }}</td>
+  <td>{{ u.email }}</td>
+  <td>{{ 'YA' if u.is_admin else 'TIDAK' }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

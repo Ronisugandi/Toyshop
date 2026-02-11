@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="profile-container">
+
+  <form method="POST" enctype="multipart/form-data" class="profile-card">
+
+    <div class="avatar-wrapper">
+      <img src="{{ url_for('static', filename='uploads/' ~ (profile.foto or 'default.png')) }}">
+      <label class="edit-avatar">
+        <input type="file" name="foto" hidden>
+        ✏️
+      </label>
+    </div>
+
+    <input type="text" name="nama" value="{{ profile.nama }}" placeholder="Name">
+    <input type="email" value="{{ profile.email }}" disabled>
+    <input type="text" name="no_hp" value="{{ profile.no_hp }}" placeholder="Phone">
+
+    <button type="submit">Save Changes</button>
+
+  </form>
+
+</div>
+
+{% endblock %}

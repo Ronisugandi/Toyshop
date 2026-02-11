@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.admin-orders {
+    padding: 20px;
+}
+
+.order-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-info h4 {
+    margin: 0 0 6px;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+.pending { background: orange; }
+.paid { background: #3498db; }
+.done { background: #2ecc71; }
+.cancel { background: #e74c3c; }
+
+.actions a {
+    margin-left: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    color: white;
+}
+
+.pay { background: #3498db; }
+.finish { background: #2ecc71; }
+.delete { background: #e74c3c; }
+</style>
+
+<div class="admin-orders">
+    <h2>📦 Kelola Orderan</h2>
+
+    {% for o in orders %}
+    <div class="order-card">
+        <div class="order-info">
+            <h4>{{ o.user_name }}</h4>
+            <p>{{ o.items }}</p>
+            <strong>Total: Rp {{ "{:,}".format(o.total).replace(",", ".") }}</strong>
+            <br>
+            <span class="badge {{ o.status }}">{{ o.status }}</span>
+        </div>
+
+        <div class="actions">
+    {% if o.status == 'pending' %}
+        <a href="/admin/order/{{ o.id }}/done" class="finish">✔ Selesai</a>
+        <a href="/admin/order/{{ o.id }}/delete" class="delete">❌ Hapus</a>
+
+    {% elif o.status == 'paid' %}
+        <a href="/admin/order/{{ o.id }}/done" class="finish">✔ Selesai</a>
+        <a href="/admin/order/{{ o.id }}/delete" class="delete">❌ Hapus</a>
+
+    {% elif o.status == 'done' %}
+        <span style="color:green;font-weight:bold;">✔ Pesanan selesai</span>
+
+    {% endif %}
+</div>
+
+    </div>
+    {% else %}
+    <p>Belum ada order.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
